@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Página Personal</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f4f4;
+      color:#333;
+    }
+
+    header{
+      background:#2563eb;
+      color:white;
+      text-align:center;
+      padding:30px;
+    }
+
+    main{
+      max-width:800px;
+      margin:30px auto;
+      background:white;
+      padding:20px;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2{
+      margin-bottom:15px;
+      color:#2563eb;
+    }
+
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    input, textarea{
+      padding:10px;
+      border:1px solid #ccc;
+      border-radius:5px;
+    }
+
+    button{
+      background:#2563eb;
+      color:white;
+      border:none;
+      padding:12px;
+      border-radius:5px;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    button:hover{
+      background:#1d4ed8;
+    }
+
+    .perfil{
+      margin-top:20px;
+      background:#eff6ff;
+      padding:15px;
+      border-radius:8px;
+    }
+
+    .perfil p{
+      margin:8px 0;
+    }
+
+    footer{
+      text-align:center;
+      margin-top:20px;
+      padding:15px;
+      color:#666;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Mi Página Web Personal</h1>
+    <p>Proyecto usando Local Storage</p>
+  </header>
+
+  <main>
+
+    <h2>Información Personal</h2>
+
+    <form id="perfilForm">
+
+      <input
+        type="text"
+        id="nombre"
+        placeholder="Escribe tu nombre"
+        required
+      >
+
+      <input
+        type="email"
+        id="correo"
+        placeholder="Escribe tu correo"
+        required
+      >
+
+      <textarea
+        id="descripcion"
+        rows="4"
+        placeholder="Habla un poco sobre ti"
+      ></textarea>
+
+      <button type="submit">
+        Guardar Información
+      </button>
+
+    </form>
+
+    <div class="perfil">
+
+      <h2>Datos Guardados</h2>
+
+      <p>
+        <strong>Nombre:</strong>
+        <span id="mostrarNombre">No guardado</span>
+      </p>
+
+      <p>
+        <strong>Correo:</strong>
+        <span id="mostrarCorreo">No guardado</span>
+      </p>
+
+      <p>
+        <strong>Descripción:</strong>
+        <span id="mostrarDescripcion">No guardado</span>
+      </p>
+
+    </div>
+
+  </main>
+
+  <footer>
+    <p>JavaScript + Local Storage</p>
+  </footer>
+
+  <script>
+
+    const form = document.getElementById("perfilForm");
+
+    const mostrarNombre =
+      document.getElementById("mostrarNombre");
+
+    const mostrarCorreo =
+      document.getElementById("mostrarCorreo");
+
+    const mostrarDescripcion =
+      document.getElementById("mostrarDescripcion");
+
+    function cargarDatos(){
+
+      const nombre =
+        localStorage.getItem("nombre");
+
+      const correo =
+        localStorage.getItem("correo");
+
+      const descripcion =
+        localStorage.getItem("descripcion");
+
+      if(nombre){
+        mostrarNombre.textContent = nombre;
+      }
+
+      if(correo){
+        mostrarCorreo.textContent = correo;
+      }
+
+      if(descripcion){
+        mostrarDescripcion.textContent = descripcion;
+      }
+    }
+
+    form.addEventListener("submit", function(e){
+
+      e.preventDefault();
+
+      const nombre =
+        document.getElementById("nombre").value;
+
+      const correo =
+        document.getElementById("correo").value;
+
+      const descripcion =
+        document.getElementById("descripcion").value;
+
+      localStorage.setItem("nombre", nombre);
+      localStorage.setItem("correo", correo);
+      localStorage.setItem("descripcion", descripcion);
+
+      cargarDatos();
+
+      alert("Datos guardados correctamente");
+
+      form.reset();
+
+    });
+
+    cargarDatos();
+
+  </script>
+
+</body>
+</html>
